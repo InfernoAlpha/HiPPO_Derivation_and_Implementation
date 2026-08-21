@@ -1,1 +1,11 @@
 # HiPPO_Derivation_and_Implementation
+![Derivation of HiPPO](./.github/HiPPO_replication4of9.png)
+![Derivation of HiPPO](./.github/HiPPO_replication5of9.png)
+![Derivation of HiPPO](./.github/HiPPO_replication6of9.png)
+![Derivation of HiPPO](./.github/HiPPO_replication7of9.png)
+![Derivation of HiPPO](./.github/HiPPO_replication8of9.png)
+![Derivation of HiPPO](./.github/HiPPO_replication9of9.png)
+![Lstm vs delta_t_varied_HiPPO](./.github/HiPPO_replication1of9.png)
+![Explanation](./.github/HiPPO_replication2of9.png)
+![Explanation](./.github/HiPPO_replication3of9.png)
+[Download/View PDF Preview](./.github/HiPPO_replication.pdf)
