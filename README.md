@@ -6,6 +6,4 @@
 ![Derivation of HiPPO](./assets/HiPPO_replication8of9.png)
 ![Derivation of HiPPO](./assets/HiPPO_replication9of9.png)
 ![Lstm vs delta_t_varied_HiPPO](./assets/HiPPO_replication1of9.png)
-![Explanation](./assets/HiPPO_replication2of9.png)
-![Explanation](./assets/HiPPO_replication3of9.png)
 [Download/View PDF Preview](./assets/HiPPO_replication.pdf)
