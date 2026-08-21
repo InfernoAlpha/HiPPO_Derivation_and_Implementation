@@ -1,5 +1,9 @@
 """
-This python script will be my honest attempt at implementing LSSL , i will try to break down and document every function and crucial step, and all of this information will be sourced from the paper
+This python file will be my honest attempt at implementing HiPPO , i will try to break down and document every function and crucial step, 
+and all of this information will be sourced from 
+HiPPO paper,
+Theodore Chihara's Introduction to Orthogonal Polynomials,
+Auxler Sheldon's Linear Algebra Done Right.
 """
 
 import torch
@@ -14,12 +18,16 @@ class HiPPO(nn.Module):
         self.output_dim = output_dim
         self.A,self.B = self.LegT()
         self.I =  torch.eye(hidden_dim)
+        # delta t is parameterized for this implementation with the intital value of delta_t = 0.001 .
         self.delta_t = nn.Parameter(torch.log(torch.tensor(0.001)))
 
         self.C = nn.Parameter(torch.randn(output_dim,hidden_dim))
         self.D = nn.Parameter(torch.randn(output_dim,input_dim)/math.sqrt(self.hidden_dim))
 
     def LegS(self):
+        """
+        Implementation of LegS from the D3 section of the HiPPO paper.
+        """
         A_ = torch.ones((self.hidden_dim,self.hidden_dim))
         B_ = torch.ones((self.hidden_dim,1))
         for i in range(self.hidden_dim):
@@ -37,6 +45,9 @@ class HiPPO(nn.Module):
         return (-1)*A_,B_
 
     def LegT(self):
+            """
+            This is the implementation of LegT from D1 section of HiPPO paper assuming lambda(n) is 1.
+            """
             A_ = torch.ones((self.hidden_dim,self.hidden_dim))
             B_ = torch.ones((self.hidden_dim,1))
             for i in range(self.hidden_dim):
@@ -50,14 +61,18 @@ class HiPPO(nn.Module):
                 B_[i] = math.sqrt(2*i+1)
     
             return (-1)*A_,(1)*B_
-    #+ X[:,i,:]@self.D.T 
+    
     def forward(self,X):
         Batch,S,dim = X.shape
         output = []
         delta_t = torch.exp(self.delta_t)
+
+        # Implementation of Bilinear Transform.
         A_bar = torch.linalg.inv(self.I - (1/2)*delta_t*self.A)@(self.I+(1/2)*delta_t*self.A)
         B_bar = delta_t*(torch.linalg.inv(self.I - (1/2)*delta_t*self.A)@self.B)
+
         H_prev = torch.zeros((Batch,self.hidden_dim))
+        
         for i in range(S):
             H_t = H_prev @ A_bar.T + X[:,i,:]@B_bar.T
             output.append(H_t @ self.C.T )

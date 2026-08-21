@@ -1,5 +1,4 @@
 import torch
-import torch.nn as nn
 from HiPPO import HiPPO,train
 from torch_LSTM import LSTM
 import matplotlib.pyplot as plt
@@ -9,9 +8,8 @@ Y = torch.sin(t) + 0.5*torch.sin(3*t)
 X = Y.clone()
 X[200:] = 0
 
-model = HiPPO(1,128,1)
-#output = train(1000,0.008,X.unsqueeze(0).unsqueeze(-1),Y,model) 
-model.load_state_dict(torch.load("HiPPO.pth","cpu"))
+model = HiPPO(1,128,1) 
+model.load_state_dict(torch.load("weights/HiPPO.pth","cpu"))
 output = model(X.unsqueeze(0).unsqueeze(-1))
 plt.plot(t,Y,label="Base Curve")
 plt.plot(t,torch.flatten(output).detach().numpy(),label="HiPPO Output")
@@ -21,4 +19,4 @@ plt.title("HiPPO")
 plt.legend(loc="upper right")
 plt.xlabel("time_step")
 plt.ylabel("prediction")
-plt.savefig('HiPPO_plot.png')
+plt.savefig('.github/HiPPO_plot.png')
